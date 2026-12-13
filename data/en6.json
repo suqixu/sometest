@@ -6407,12 +6407,12 @@
     {
       "type": "spelling",
       "content": {
-        "original": "电子学；电子工业"
+        "original": "电子学；电子器件"
       },
       "answers": [
         "electronics"
       ],
-      "analysis": "electronics（n.）表示“电子学；电子工业”。",
+      "analysis": "electronics（n.）表示“电子学；电子器件”。",
       "tags": [
         "Unit 10",
         "Book 3"
@@ -7313,13 +7313,13 @@
     {
       "type": "sentence_translation",
       "content": {
-        "original": "据说这一地区早在两千年前就很先进。",
+        "original": "据说这一地区的农业早在两千年前就很先进了。",
         "translated": null
       },
       "answers": [
-        "It is said that the area was well advanced as early as 2,000 years ago."
+        "It is said that the area was well advanced in agriculture as early as 2,000 years ago."
       ],
-      "analysis": "It is said that ... 表示据说；well advanced 表示相当先进；as early as 表示早在。原英文多出 in agriculture（农业方面），题干未限定领域，参考答案去掉这一额外信息。",
+      "analysis": "It is said that ... 表示“据说”，well advanced in agriculture 表示“在农业方面很先进”，as early as 表示“早在”。",
       "tags": [
         "Unit 10",
         "Book 3"
@@ -7398,6 +7398,426 @@
       "tags": [
         "Unit 10",
         "Book 3"
+      ]
+    },
+    {
+      "type": "error_identification",
+      "source": "样卷 1 · 第 1 题（第 230 页）",
+      "content": {
+        "question": "A famous person [A] private life, [B] pressured all [C], and is never [D] safe.",
+        "options": [
+          "gives up",
+          "feel",
+          "the time",
+          "completely"
+        ],
+        "translated": "名人放弃了私人生活，时刻感到压力，也从来无法完全保证自己的安全。"
+      },
+      "answers": [
+        "B"
+      ],
+      "analysis": "feel 应改为 feels。主语 A famous person 是第三人称单数，三个并列谓语分别为 gives up、feels 和 is。",
+      "tags": [
+        "样卷 1"
+      ]
+    },
+    {
+      "type": "error_identification",
+      "source": "样卷 1 · 第 2 题（第 231 页）",
+      "content": {
+        "question": "They all want to [A] the jurors will be able to [B] the case fairly and [C] no prejudices [D] to the case.",
+        "options": [
+          "make sure",
+          "judge",
+          "have",
+          "for respect"
+        ],
+        "translated": "他们都希望确保陪审员能够公正地审理此案，对案件没有偏见。"
+      },
+      "answers": [
+        "D"
+      ],
+      "analysis": "将 for respect 改为 with respect，与后面的 to 构成 with respect to，表示“关于”。",
+      "tags": [
+        "样卷 1"
+      ]
+    },
+    {
+      "type": "error_identification",
+      "source": "样卷 1 · 第 3 题（第 231 页）",
+      "content": {
+        "question": "Another [A] reaction to disappointment, and one [B] often [C] depression, is the [D] to escape.",
+        "options": [
+          "negative",
+          "which",
+          "follows",
+          "desire"
+        ],
+        "translated": "面对失望，另一种消极反应是想要逃避，这种反应常在情绪低落之后出现。"
+      },
+      "answers": [
+        "B"
+      ],
+      "analysis": "参考选 B，可将 one which often follows depression 写成 one that often follows depression。这里 which 也能引导限定性定语从句，原句没有明显的语法错误。",
+      "tags": [
+        "样卷 1"
+      ]
+    },
+    {
+      "type": "error_identification",
+      "source": "样卷 1 · 第 4 题（第 231 页）",
+      "content": {
+        "question": "Although Jefferson was [A] as a lawyer and used his [B] in his political career, he was also an [C] designer, and the first [D] American architect.",
+        "options": [
+          "educated",
+          "training brilliantly",
+          "inspiring",
+          "truly"
+        ],
+        "translated": "杰斐逊虽然受过律师专业训练，并在政治生涯中出色地运用了所学知识，但他也是一位给人启发的设计师和第一位真正具有美国风格的建筑师。"
+      },
+      "answers": [
+        "D"
+      ],
+      "analysis": "参考选 D。原句中 truly 是副词，修饰形容词 American，表示“真正具有美国特色的”。这种用法成立，单凭原句无法确定唯一错处。",
+      "tags": [
+        "样卷 1"
+      ]
+    },
+    {
+      "type": "error_identification",
+      "source": "样卷 1 · 第 5 题（第 231 页）",
+      "content": {
+        "question": "The original [A] made these names [B] distinguished that [C] were perpetuated from [D].",
+        "options": [
+          "owners",
+          "such",
+          "they",
+          "generation to generation"
+        ],
+        "translated": "最初拥有这些名字的人使它们声名显赫，以至于这些名字代代流传。"
+      },
+      "answers": [
+        "B"
+      ],
+      "analysis": "将 such 改为 so。此处 distinguished 是形容词，用 so distinguished that ... 表示“如此显赫，以至于……”。",
+      "tags": [
+        "样卷 1"
+      ]
+    },
+    {
+      "type": "error_identification",
+      "source": "样卷 1 · 第 6 题（第 231 页）",
+      "content": {
+        "question": "I [A] [B] you’d want to [C], so I [D].",
+        "options": [
+          "took it for granted",
+          "as",
+          "come with us",
+          "bought you a ticket"
+        ],
+        "translated": "我想当然地认为你愿意和我们一起去，所以给你买了一张票。"
+      },
+      "answers": [
+        "B"
+      ],
+      "analysis": "将 as 改为 that。take it for granted that ... 表示“想当然地认为……”，it 作形式宾语，that 引出具体内容。",
+      "tags": [
+        "样卷 1"
+      ]
+    },
+    {
+      "type": "error_identification",
+      "source": "样卷 1 · 第 7 题（第 231 页）",
+      "content": {
+        "question": "[A] we [B] enough trained teachers is [C] [D].",
+        "options": [
+          "The reason why",
+          "do not have",
+          "because",
+          "lack of foresight"
+        ],
+        "translated": "我们缺少足够的受过培训的教师，原因是缺乏远见。"
+      },
+      "answers": [
+        "C"
+      ],
+      "analysis": "删去 because，写成 The reason why ... is lack of foresight。这里用名词短语 lack of foresight 直接作表语。",
+      "tags": [
+        "样卷 1"
+      ]
+    },
+    {
+      "type": "error_identification",
+      "source": "样卷 1 · 第 8 题（第 231 页）",
+      "content": {
+        "question": "There is [A] tourist [B] [C] admire the natural wonders [D] this beautiful country.",
+        "options": [
+          "not",
+          "who",
+          "does not",
+          "of"
+        ],
+        "translated": "没有一个游客不赞叹这个美丽国家的自然奇观。"
+      },
+      "answers": [
+        "A"
+      ],
+      "analysis": "将 not 改为 no，直接限定名词 tourist。There is no tourist who does not ... 表示“没有一位游客不……”。",
+      "tags": [
+        "样卷 1"
+      ]
+    },
+    {
+      "type": "error_identification",
+      "source": "样卷 1 · 第 9 题（第 231 页）",
+      "content": {
+        "question": "We [A] [B] [C] you make a promise you [D] it.",
+        "options": [
+          "regard as important",
+          "that",
+          "once",
+          "should keep"
+        ],
+        "translated": "我们认为，一旦作出承诺就应该信守承诺，这一点很重要。"
+      },
+      "answers": [
+        "A"
+      ],
+      "analysis": "将 regard as important 改为 regard it as important。it 作形式宾语，真正的宾语是后面的 that 从句。",
+      "tags": [
+        "样卷 1"
+      ]
+    },
+    {
+      "type": "error_identification",
+      "source": "样卷 1 · 第 10 题（第 231 页）",
+      "content": {
+        "question": "It [A] us far [B] time if we [C] to take a shortcut which [D] impassable.",
+        "options": [
+          "would have taken",
+          "little",
+          "had not tried",
+          "proved"
+        ],
+        "translated": "如果我们没有试图抄那条后来证明走不通的近路，花的时间就会少得多。"
+      },
+      "answers": [
+        "B"
+      ],
+      "analysis": "将 little 改为比较级 less。far 修饰比较级，far less time 表示“少得多的时间”。",
+      "tags": [
+        "样卷 1"
+      ]
+    },
+    {
+      "type": "error_identification",
+      "source": "样卷 2 · 第 1 题（第 238 页）",
+      "content": {
+        "question": "[A], the global [B] business is now [C] over $6 billion a year, [D] industry analysts.",
+        "options": [
+          "As a result",
+          "sportswear",
+          "worth of",
+          "according to"
+        ],
+        "translated": "据行业分析师估计，全球运动服装行业目前每年的产值因此超过了六十亿美元。"
+      },
+      "answers": [
+        "C"
+      ],
+      "analysis": "将 worth of 改为 worth。be worth 后面可以直接接金额，如 be worth over $6 billion。",
+      "tags": [
+        "样卷 2"
+      ]
+    },
+    {
+      "type": "error_identification",
+      "source": "样卷 2 · 第 2 题（第 239 页）",
+      "content": {
+        "question": "[A], there can be [B] on the need of each [C] us to [D] the kind of friendships we want.",
+        "options": [
+          "However",
+          "no disagreement",
+          "of",
+          "think carefully about"
+        ],
+        "translated": "不过，我们每个人都需要仔细想想自己想要怎样的友谊，这一点大家应该没有异议。"
+      },
+      "answers": [
+        "D"
+      ],
+      "analysis": "参考选 D，但 think carefully about 本身用法正确。更自然的表达是 the need for each of us to think carefully about ...。要改的是 need 后未画线的 of，C 处的 each of us 应保留。",
+      "tags": [
+        "样卷 2"
+      ]
+    },
+    {
+      "type": "error_identification",
+      "source": "样卷 2 · 第 3 题（第 239 页）",
+      "content": {
+        "question": "[A] that it is [B] to make drinking my social focus and to [C] adulthood, my perceptions were [D].",
+        "options": [
+          "Understand",
+          "inappropriate",
+          "associate it with",
+          "changing"
+        ],
+        "translated": "当我意识到把喝酒当作社交的中心并将其与成年联系起来并不合适时，我的看法正在改变。"
+      },
+      "answers": [
+        "A"
+      ],
+      "analysis": "将 Understand 改为 As I came to understand，引出时间状语从句。这样可以明确是“我”逐渐认识到这一点，主句的主语则是 my perceptions。",
+      "tags": [
+        "样卷 2"
+      ]
+    },
+    {
+      "type": "error_identification",
+      "source": "样卷 2 · 第 4 题（第 239 页）",
+      "content": {
+        "question": "They [A] that people will not [B] in their sleep [C] is against [D] moral code.",
+        "options": [
+          "think",
+          "do anything",
+          "which",
+          "their own"
+        ],
+        "translated": "他们认为，人们在睡梦中不会做任何违背自己道德准则的事。"
+      },
+      "answers": [
+        "C"
+      ],
+      "analysis": "参考选 C，按常见考题的用法将 which 改为 that。定语从句修饰不定代词 anything，使用 that 更符合这类题的预期。",
+      "tags": [
+        "样卷 2"
+      ]
+    },
+    {
+      "type": "error_identification",
+      "source": "样卷 2 · 第 5 题（第 239 页）",
+      "content": {
+        "question": "If you create [A] of your readers to guide you, you can [B] less [C] and less difficult than it [D].",
+        "options": [
+          "some mental picture",
+          "make writing",
+          "lonely",
+          "has be"
+        ],
+        "translated": "如果你在脑海里勾勒出读者的形象来指导自己，写作就可以少一些孤独，也不必那么困难。"
+      },
+      "answers": [
+        "D"
+      ],
+      "analysis": "将 has be 改为 has to be。than it has to be 表示“比原本必须达到的程度”，此处 has to 后接动词原形 be。",
+      "tags": [
+        "样卷 2"
+      ]
+    },
+    {
+      "type": "error_identification",
+      "source": "样卷 2 · 第 6 题（第 239 页）",
+      "content": {
+        "question": "[A] a lot of police officers [B] patrolling [C] that district, the number of thieves [D].",
+        "options": [
+          "Although",
+          "have been",
+          "in",
+          "are increasing"
+        ],
+        "translated": "尽管许多警察一直在那个地区巡逻，小偷的人数仍在增加。"
+      },
+      "answers": [
+        "D"
+      ],
+      "analysis": "将 are increasing 改为 is increasing。主句主语的中心词是单数 number，the number of thieves 表示“小偷的数量”。",
+      "tags": [
+        "样卷 2"
+      ]
+    },
+    {
+      "type": "error_identification",
+      "source": "样卷 2 · 第 7 题（第 239 页）",
+      "content": {
+        "question": "In order to [A] the hospital [B], [C] [D] my car.",
+        "options": [
+          "pay",
+          "bill",
+          "it obliged me",
+          "to sell"
+        ],
+        "translated": "为了支付住院费，我不得不卖掉汽车。"
+      },
+      "answers": [
+        "C"
+      ],
+      "analysis": "将 it obliged me 改为 I was obliged，使主句主语 I 与 pay 的执行者一致。be obliged to do 表示“不得不做某事”。",
+      "tags": [
+        "样卷 2"
+      ]
+    },
+    {
+      "type": "error_identification",
+      "source": "样卷 2 · 第 8 题（第 239 页）",
+      "content": {
+        "question": "We see lightning [A] we hear the thunder [B] light travels [C] than [D].",
+        "options": [
+          "before",
+          "because",
+          "faster",
+          "sound is"
+        ],
+        "translated": "我们先看见闪电，后听见雷声，因为光比声音传播得快。"
+      },
+      "answers": [
+        "D"
+      ],
+      "analysis": "将 sound is 改为 sound does，或直接写 sound。does 代替前文的实义动词 travels。",
+      "tags": [
+        "样卷 2"
+      ]
+    },
+    {
+      "type": "error_identification",
+      "source": "样卷 2 · 第 9 题（第 239 页）",
+      "content": {
+        "question": "I [A] the machine back [B] but [C] nobody there capable [D] it.",
+        "options": [
+          "took",
+          "to the shop",
+          "there was",
+          "for repairing"
+        ],
+        "translated": "我把机器拿回商店，但那里没有人能修好它。"
+      },
+      "answers": [
+        "D"
+      ],
+      "analysis": "将 for repairing 改为 of repairing。be capable of doing something 表示“有能力做某事”。",
+      "tags": [
+        "样卷 2"
+      ]
+    },
+    {
+      "type": "error_identification",
+      "source": "样卷 2 · 第 10 题（第 239 页）",
+      "content": {
+        "question": "I am afraid I have to decline your invitation. [A] I am [B] to come, [C] I [D] very busy these days.",
+        "options": [
+          "Not",
+          "unwilling",
+          "but that",
+          "have been"
+        ],
+        "translated": "恐怕我得谢绝你的邀请。我很愿意来，只是这些天一直很忙。"
+      },
+      "answers": [
+        "A"
+      ],
+      "analysis": "将 Not 改为 Not that，与后面的 but that 构成 Not that ... but that ...，用于先否定一种解释，再说明真正的原因。",
+      "tags": [
+        "样卷 2"
       ]
     }
   ]

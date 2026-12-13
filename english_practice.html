@@ -971,6 +971,25 @@
             border-radius: 4px 10px 10px 4px;
         }
 
+        .error-source {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-secondary);
+            font: 0.85rem/1.6 var(--font-text);
+        }
+
+        .error-part {
+            text-decoration: underline;
+            text-decoration-color: var(--accent-500);
+            text-underline-offset: 0.2em;
+        }
+
+        .error-letter {
+            color: var(--accent-600);
+            font: 600 0.75em var(--font-mono);
+            margin-right: 0.2em;
+        }
+
         .answer-input {
             width: 100%;
             padding: 14px 16px;
@@ -1935,6 +1954,7 @@
                     <option value="spelling">单词拼写</option>
                     <option value="phrase_translation">短语翻译</option>
                     <option value="multiple_choice">选择填空</option>
+                    <option value="error_identification">辨错题</option>
                     <option value="sentence_translation">句子翻译</option>
                     <option value="paragraph_translation">段落翻译</option>
                 </select>
@@ -1980,7 +2000,7 @@
         <div class="practice-area">
             <div id="welcomeScreen" class="welcome-screen">
                 <h2>欢迎来到英语练习平台！</h2>
-                <p>这里有丰富的英语练习内容，包括单词拼写、短语翻译、选择题空、句子翻译和段落翻译等多种类型。</p>
+                <p>这里有丰富的英语练习内容，包括单词拼写、短语翻译、选择填空、辨错、句子翻译和段落翻译等多种类型。</p>
                 <p>请选择练习类型和单元，然后点击"开始练习"按钮开始你的学习之旅！</p>
 
             </div>
@@ -2207,13 +2227,14 @@
                 QUESTION_COUNT: '100',
                 WRONG_ONLY: false
             },
-            QUESTION_TYPE_ORDER: ['spelling', 'phrase_translation', 'multiple_choice', 'sentence_translation', 'paragraph_translation'],
+            QUESTION_TYPE_ORDER: ['spelling', 'phrase_translation', 'multiple_choice', 'error_identification', 'sentence_translation', 'paragraph_translation'],
             QUESTION_TYPE_LABELS: {
                 spelling: '单词拼写',
                 phrase_translation: '短语翻译',
                 sentence_translation: '句子翻译',
                 paragraph_translation: '段落翻译',
-                multiple_choice: '选择填空'
+                multiple_choice: '选择填空',
+                error_identification: '辨错题'
             },
             SEGMENT_TITLES: {
                 'en3.json': '🎓 英语练习平台(3段)',
@@ -2255,6 +2276,26 @@
             return typeof content === 'string' ? content : '';
         }
 
+        function isChoiceQuestion(question) {
+            return question.type === 'multiple_choice' || question.type === 'error_identification';
+        }
+
+        function answerLabel(question) {
+            return question.type === 'error_identification' ? '参考答案' : '正确答案';
+        }
+
+        function formatChoiceQuestion(question) {
+            const text = getQuestionText(question.content);
+            if (question.type !== 'error_identification') return text;
+
+            // 用占位符标明画线位置，避免同一句中重复出现的词被错误标注。
+            const sentence = text.replace(/\[([A-D])\]/g, (_, letter) => {
+                const part = question.content.options[letter.charCodeAt(0) - 65];
+                return `<sup class="error-letter">${letter}</sup>&#8288;<span class="error-part">${part}</span>`;
+            });
+            return `<span class="error-source">${question.source} · 选出有误的画线部分</span>${sentence}`;
+        }
+
         function getChoiceOptions(question) {
             if (question?.content?.options) return question.content.options;
             if (question?.options) return question.options;
@@ -2284,11 +2325,11 @@
             if (question.type === 'paragraph_translation') {
                 return `请将以下英文段落翻译成中文：<br><strong>${question.content.original}</strong>`;
             }
-            if (question.type !== 'multiple_choice') {
+            if (!isChoiceQuestion(question)) {
                 return '';
             }
 
-            const questionText = getQuestionText(question.content);
+            const questionText = formatChoiceQuestion(question);
             let content = `<strong>${questionText}</strong>`;
             if (question.content.translated) {
                 if (showTranslation) {
@@ -2348,7 +2389,6 @@
                 allData = await response.json();
                 console.log('数据加载成功，共', allData.count || allData.data?.length, '道题目');
                 renderPracticeTypeOptions();
-                renderUnitOptions();
             } catch (error) {
                 console.error('数据加载失败:', error);
                 // 尝试使用XMLHttpRequest作为备选方案
@@ -2357,7 +2397,6 @@
                     allData = await loadDataWithXHR(resolvedPath);
                     console.log('XMLHttpRequest加载成功，共', allData.count || allData.data?.length, '道题目');
                     renderPracticeTypeOptions();
-                    renderUnitOptions();
                 } catch (xhrError) {
                     console.error('XMLHttpRequest也失败了:', xhrError);
                     const errorMessage = `
@@ -2547,7 +2586,7 @@
 
         // 获取题目的唯一标识（用于匹配题目）
         function getQuestionIdentifier(question) {
-            if (question.type === 'multiple_choice') {
+            if (isChoiceQuestion(question)) {
                 // 选择题使用 question 字段
                 return question.content.question || question.content.original || '';
             } else {
@@ -2631,7 +2670,7 @@
                             <div class="answer-details hidden" id="answerDetails${index}">
                                 <div style="padding: 8px; background: var(--surface-sunken); border-radius: 4px; font-size: 0.85rem; margin-top: 8px;">
                                     <strong>你的答案：</strong>${question.userAnswer || '未作答'}<br>
-                                    <strong>正确答案：</strong>${question.answers.join(', ')}
+                                    <strong>${answerLabel(question)}：</strong>${question.answers.join(', ')}
                                     ${question.analysis ? `<br><strong>解析：</strong>${question.analysis}` : ''}
                                 </div>
                             </div>
@@ -2704,8 +2743,9 @@
         function renderPracticeTypeOptions() {
             const select = document.getElementById('practiceType');
             if (!select) return;
+            const previousType = select.value;
             select.innerHTML = '';
-            
+
             const wrongQuestionsOnly = document.getElementById('wrongQuestionsOnly').checked;
             
             if (wrongQuestionsOnly) {
@@ -2735,9 +2775,14 @@
                 select.innerHTML += `<option value="all">全部类型（${allCount}）</option>`;
                 
                 APP_CONFIG.QUESTION_TYPE_ORDER.forEach(type => {
-                    select.innerHTML += `<option value="${type}">${getTypeLabel(type)}（${counts[type]||0}）</option>`;
+                    if (!counts[type]) return;
+                    select.innerHTML += `<option value="${type}">${getTypeLabel(type)}（${counts[type]}）</option>`;
                 });
             }
+            if (Array.from(select.options).some(option => option.value === previousType)) {
+                select.value = previousType;
+            }
+            renderUnitOptions();
         }
 
         function getRandomQuestions(data, count) {
@@ -2814,7 +2859,7 @@
 
             // 处理选择题选项
             const choiceOptions = document.getElementById('choiceOptions');
-            if (question.type === 'multiple_choice') {
+            if (isChoiceQuestion(question)) {
                 // 显示选择题选项
                 choiceOptions.classList.remove('hidden');
                 answerInput.classList.add('hidden');
@@ -2878,10 +2923,12 @@
                             }
                         });
                         
-                        // 自动检查答案
-                        setTimeout(() => {
+                        // 辨错题允许立即翻页，先完成当前题的判分。
+                        if (question.type === 'error_identification') {
                             checkAnswer();
-                        }, 100);
+                        } else {
+                            setTimeout(checkAnswer, 100);
+                        }
                     });
                 });
                 
@@ -2963,7 +3010,7 @@
                     }
                 };
                 answerInput.focus();
-            } else if (question.type !== 'multiple_choice') {
+            } else if (!isChoiceQuestion(question)) {
                 answerInput.focus();
                 answerInput.onkeypress = function(e) {
                     if (e.key === 'Enter') {
@@ -3015,7 +3062,7 @@
                     answer === userAnswer
                 );
                 correctAnswer = question.answers[0];
-            } else if (question.type === 'multiple_choice') {
+            } else if (isChoiceQuestion(question)) {
                 console.log('选择题答案检查:');
                 console.log('用户答案:', userAnswer);
                 console.log('正确答案:', question.answers);
@@ -3162,7 +3209,7 @@
                     } else {
                         feedback.textContent = `❌ 回答错误。正确答案：${correctAnswer}`;
                     }
-                } else {
+                } else if (question.type !== 'error_identification') {
                     // 单词拼写题型，显示解析内容
                     let analysis = question.analysis || '暂无解析';
                     feedback.innerHTML = `❌ 回答错误。<br>正确答案：<span style="color:var(--ink-700);font-weight:bold;">${correctAnswer}</span><br><br><strong>解析：</strong><br>${analysis}`;
@@ -3172,6 +3219,12 @@
                 autoAddToWrongQuestions();
             }
 
+            if (question.type === 'error_identification') {
+                const letter = question.answers[0];
+                const part = question.content.options[letter.charCodeAt(0) - 65];
+                feedback.textContent = `${isCorrect ? '✅ 回答正确' : '❌ 回答错误'}。参考答案：${letter}. ${part}`;
+                feedback.append(document.createElement('br'), question.analysis);
+            }
             feedback.classList.remove('hidden');
             updateStats();
 
@@ -3248,7 +3301,7 @@
             
             // 如果答案未显示，则显示答案
             // 构建更好的答案显示
-            let answerDisplay = `<strong>正确答案：</strong><br>`;
+            let answerDisplay = `<strong>${answerLabel(question)}：</strong><br>`;
             
             if (question.type === 'spelling') {
                 // 检查是否为英译汉模式
@@ -3263,7 +3316,7 @@
                 // 显示解析内容
                 answerDisplay += '<br><br><strong>解析：</strong><br>';
                 answerDisplay += question.analysis ? question.analysis : '暂无解析';
-            } else if (question.type === 'multiple_choice') {
+            } else if (isChoiceQuestion(question)) {
                 // 显示题目翻译（如果存在）
                 const questionTranslation = document.getElementById('questionTranslation');
                 if (questionTranslation && questionTranslation.style.display === 'none') {
@@ -3544,7 +3597,7 @@
                 return question.answers.some(answer => 
                     answer === userAnswer
                 );
-            } else if (question.type === 'multiple_choice') {
+            } else if (isChoiceQuestion(question)) {
                 // 获取选项
                 let options = [];
                 if (question.content.options) {
@@ -3614,8 +3667,8 @@
                 const isCorrect = result.isCorrect;
                 
                 // 构建题目内容
-                const questionContent = question.type === 'multiple_choice'
-                    ? getQuestionText(question.content)
+                const questionContent = isChoiceQuestion(question)
+                    ? formatChoiceQuestion(question)
                     : question.content.original;
                 
                 html += `
@@ -3631,7 +3684,7 @@
                                 <strong>你的答案：</strong> ${result.userAnswer || '未作答'}
                             </div>
                             <div class="correct-answer">
-                                <strong>正确答案：</strong> ${result.correctAnswers.join(', ')}
+                                <strong>${answerLabel(question)}：</strong> ${result.correctAnswers.join(', ')}
                             </div>
                         </div>
                     </div>
@@ -3743,15 +3796,19 @@
             const unitSelect = document.getElementById('unitSelect');
             if (!unitSelect || !allData || !allData.data) return;
             
+            const previousUnit = unitSelect.value;
+            const type = document.getElementById('practiceType').value;
             // 收集所有单元及其对应的Book信息
             const unitMap = new Map(); // key: unit, value: book
             
             allData.data.forEach(item => {
+                if (type !== 'all' && item.type !== type) return;
                 if (item.tags && Array.isArray(item.tags)) {
                     let unit = null;
                     let book = null;
                     
                     item.tags.forEach(tag => {
+                        if (/^样卷 \d+$/.test(tag)) unit = tag;
                         // 匹配 "Unit X" 或 "UnitX" 格式
                         if (/^Unit\s*\d+/i.test(tag)) {
                             unit = tag.replace(/(Unit)\s*(\d+)/i, '$1 $2');
@@ -3791,11 +3848,14 @@
             });
             
             // 渲染下拉框
-            unitSelect.innerHTML = '<option value="all">全部单元</option>';
+            unitSelect.innerHTML = type === 'error_identification'
+                ? '<option value="all">全部样卷</option>'
+                : '<option value="all">全部单元</option>';
             sortedUnits.forEach(([unit, book]) => {
                 const displayText = book ? `${unit} (${book})` : unit;
                 unitSelect.innerHTML += `<option value="${unit}">${displayText}</option>`;
             });
+            if (unitMap.has(previousUnit)) unitSelect.value = previousUnit;
         }
 
         // 删除所有错题
@@ -3834,7 +3894,13 @@
             updateHeaderTitle(APP_CONFIG.DEFAULT_JSON_FILE);
         });
 
+        function updateHeaderTitle(jsonFile) {
+            const headerH1 = document.querySelector('.header h1');
+            if (headerH1) headerH1.textContent = getSegmentTitle(jsonFile);
+        }
+
         function setupEventListeners() {
+            document.getElementById('practiceType').addEventListener('change', renderUnitOptions);
             // 段数切换事件
             const segmentSelect = document.getElementById('segmentSelect');
             if (segmentSelect) {
@@ -3847,12 +3913,6 @@
                     updateHeaderTitle(selectedFile);
                 });
             }
-                    // 根据段数切换header标题
-                    function updateHeaderTitle(jsonFile) {
-                        const headerH1 = document.querySelector('.header h1');
-                        if (!headerH1) return;
-                        headerH1.textContent = getSegmentTitle(jsonFile);
-                    }
             // 为控制面板中的开始练习按钮添加事件监听器
             const startBtn = document.getElementById('startBtn');
             if (startBtn) {
@@ -3949,31 +4009,17 @@
             }
             
             // 根据练习类型筛选
-            if (practiceType === 'multiple_choice') {
-                // 从现有数据中筛选选择题题目
-                filteredData = filteredData.filter(item => item.type === 'multiple_choice');
-            } else if (practiceType !== 'all') {
+            if (practiceType !== 'all') {
                 filteredData = filteredData.filter(item => item.type === practiceType);
             }
-            
+
             if (unitSelect !== 'all') {
-                filteredData = filteredData.filter(item => {
-                    // 对于选择题，检查source字段是否包含单元信息
-                    //if (item.type === 'multiple_choice') {
-                        // 处理Unit8和Unit 8的格式差异
-                      //  const unitWithSpace = unitSelect.replace(/([A-Za-z]+)(\d+)/, '$1 $2');
-                       // return item.source && (item.source.includes(unitSelect) || item.source.includes(unitWithSpace));
-                    //}
-                    // 对于其他题型，检查tags字段
-                    return item.tags && item.tags.some(tag => tag === unitSelect);
-                });
+                filteredData = filteredData.filter(item => item.tags?.includes(unitSelect));
             }
 
             if (filteredData.length === 0) {
                 if (wrongQuestionsOnly) {
                     alert('错题集中没有符合条件的题目，请调整筛选条件或先添加错题到错题集');
-                //} else if (practiceType === 'multiple_choice') {
-                //    alert('抱歉，当前只有 Unit 8 有选择填空题数据。请选择 Unit 8 或选择"全部单元"来练习选择填空题。');
                 } else {
                     alert('没有找到符合条件的题目，请调整筛选条件');
                 }
